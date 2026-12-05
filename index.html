@@ -1,1172 +1,677 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Insights for Your Consideration — a conversation between spoken word, music, saxophone and silence." name="description"/>
-<title>Insights for Your Consideration</title>
+<meta content="ChromaticTarot — a quick experiment between magic and psychology, by Insights for Your Consideration." name="description"/>
+<title>ChromaticTarot · Insights for Your Consideration</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
 <style>
-    :root {
-      --paper: #ffffff;
-      --ink: #171717;
-      --muted: #77736b;
-      --line: rgba(23, 23, 23, 0.16);
-      --verm: #a62b20;
-      --max: 780px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: "Cormorant Garamond", Garamond, Georgia, serif;
-      font-size: 21px;
-      line-height: 1.6;
-      text-rendering: optimizeLegibility;
-    }
-
-    a { color: inherit; }
-
-    .page {
-      min-height: 100svh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 76px 24px;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .content {
-      width: min(100%, var(--max));
-      margin: 0 auto;
-      position: relative;
-      z-index: 2;
-    }
-
-    .welcome {
-      text-align: center;
-      min-height: 100svh;
-    }
-
-    .welcome .content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-enso {
-      width: min(62vw, 470px);
-      aspect-ratio: 1;
-      object-fit: contain;
-      opacity: 0.9;
-      margin-bottom: -34px;
-      mix-blend-mode: multiply;
-    }
-
-    h1, h2, h3, p { margin-top: 0; }
-
-    h1 {
-      font-weight: 500;
-      font-size: clamp(2.7rem, 8vw, 5.7rem);
-      line-height: 0.94;
-      letter-spacing: -0.035em;
-      margin-bottom: 22px;
-    }
-
-    h2 {
-      font-weight: 500;
-      font-size: clamp(2.2rem, 6vw, 4.1rem);
-      line-height: 1;
-      letter-spacing: -0.025em;
-      margin-bottom: 38px;
-    }
-
-    h3 {
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-family: Inter, Arial, sans-serif;
-      font-weight: 500;
-      margin: 48px 0 18px;
-    }
-
-    .subtitle {
-      max-width: 600px;
-      font-size: clamp(1.25rem, 3vw, 1.55rem);
-      line-height: 1.4;
-      margin-bottom: 20px;
-    }
-
-    .reciprocity {
-      font-style: italic;
-      max-width: 590px;
-      margin: 0 auto 34px;
-      color: #2b2a27;
-    }
-
-    /* Homepage audio invitation */
-    .reciprocity-audio {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      font: inherit;
-      font-style: italic;
-      line-height: inherit;
-      color: #2b2a27;
-      cursor: pointer;
-      text-align: center;
-    }
-
-    .reciprocity-audio:hover .reciprocity-copy,
-    .reciprocity-audio:focus-visible .reciprocity-copy {
-      color: var(--ink);
-    }
-
-    .reciprocity-audio:focus-visible {
-      outline: 1px solid var(--verm);
-      outline-offset: 8px;
-      border-radius: 4px;
-    }
-
-    .audio-note {
-      display: inline-block;
-      margin-left: 0.35em;
-      color: var(--verm);
-      font-family: Georgia, serif;
-      font-size: 0.95em;
-      font-style: normal;
-      transform: translateY(-0.04em);
-      transition: transform 160ms ease, opacity 160ms ease;
-    }
-
-    .reciprocity-audio:hover .audio-note {
-      transform: translateY(-0.08em) scale(1.08);
-    }
-
-    .reciprocity-audio.is-playing .audio-note {
-      opacity: 0.62;
-    }
-
-    .cover-invitation {
-      max-width: 600px;
-      margin: -8px auto 24px;
-      font-size: clamp(1.12rem, 2.6vw, 1.35rem);
-      line-height: 1.4;
-      color: var(--ink);
-    }
-
-    .creator {
-      margin-top: 46px;
-      font-family: Inter, Arial, sans-serif;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .creator-label {
-      display: block;
-      font-size: 0.52rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    .creator-name {
-      display: block;
-      margin-top: 4px;
-      font-size: 0.64rem;
-      letter-spacing: 0.05em;
-    }
-
-    .actions {
-      display: flex;
-      gap: 18px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 20px;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 12px 22px;
-      text-decoration: none;
-      font-family: Inter, Arial, sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      transition: 180ms ease;
-    }
-
-    .button.primary {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .button.secondary {
-      border-color: transparent;
-      color: var(--verm);
-      position: relative;
-    }
-
-    .button.secondary::after {
-      content: "";
-      position: absolute;
-      left: 22px;
-      right: 22px;
-      bottom: 8px;
-      height: 1px;
-      background: var(--verm);
-      opacity: 0.55;
-    }
-
-    .button:hover { transform: translateY(-1px); }
-
-    .eyebrow {
-      font-family: Inter, Arial, sans-serif;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--verm);
-      margin-bottom: 18px;
-      font-style: italic;
-    }
-
-    .enso {
-      width: min(74vw, 520px);
-      max-height: 44vh;
-      object-fit: contain;
-      display: block;
-      margin: 0 auto 42px;
-      mix-blend-mode: multiply;
-    }
-
-    .spoken {
-      max-width: 610px;
-      margin: 0 auto;
-      font-size: clamp(1.25rem, 2.7vw, 1.5rem);
-      line-height: 1.72;
-    }
-
-    .spoken p { margin-bottom: 1.35em; }
-
-    .spoken .breath {
-      display: block;
-      height: 0.8em;
-    }
-
-    .spoken .long-breath {
-      display: block;
-      height: 1.9em;
-    }
-
-    .manifesto .content { max-width: 680px; }
-    .manifesto p { margin-bottom: 1.15em; }
-
-    .collection-intro {
-      text-align: center;
-    }
-
-    .collection-list {
-      list-style: none;
-      padding: 0;
-      margin: 42px auto 0;
-      max-width: 610px;
-      border-top: 1px solid var(--line);
-    }
-
-    .collection-list li {
-      border-bottom: 1px solid var(--line);
-    }
-
-    .collection-list a {
-      text-decoration: none;
-      display: grid;
-      grid-template-columns: 74px 1fr;
-      gap: 18px;
-      align-items: baseline;
-      padding: 17px 2px;
-    }
-
-    .collection-list .num {
-      font-family: Inter, Arial, sans-serif;
-      color: var(--verm);
-      font-size: 0.7rem;
-      letter-spacing: 0.09em;
-      font-style: italic;
-    }
-
-    .collection-list .title { font-size: 1.17rem; }
-
-    .next {
-      margin-top: 60px;
-      text-align: center;
-      font-family: Inter, Arial, sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .next a {
-      text-decoration: none;
-      color: var(--verm);
-    }
-
-    .missing-word {
-      display: inline-block;
-      min-width: 92px;
-      border-bottom: 1px solid var(--ink);
-      transform: translateY(-0.2em);
-    }
-
-    .final-page {
-      text-align: center;
-      min-height: 100svh;
-    }
-
-    .final-page .enso-complete {
-      width: min(70vw, 510px);
-      display: block;
-      margin: 0 auto 28px;
-      mix-blend-mode: multiply;
-    }
-
-    .seal {
-      width: 48px;
-      height: 48px;
-      border: 2px solid var(--verm);
-      border-radius: 8px;
-      margin: 0 auto 36px;
-      color: var(--verm);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-family: Inter, Arial, sans-serif;
-      font-size: 0.55rem;
-      line-height: 1.05;
-      letter-spacing: 0.03em;
-    }
-
-    .seal span:first-child {
-      border-bottom: 1px solid var(--verm);
-      padding: 0 3px 3px;
-      margin-bottom: 3px;
-      font-style: italic;
-    }
-
-    .contact-invitation {
-      margin: 8px auto 18px;
-      max-width: 520px;
-    }
-
-    .contact-link {
-      color: var(--verm);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(166, 43, 32, 0.5);
-      padding-bottom: 2px;
-    }
-
-    .contact-modal {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: rgba(23, 23, 23, 0.42);
-      z-index: 1000;
-    }
-
-    .contact-modal.is-open { display: flex; }
-
-    .contact-card {
-      width: min(100%, 430px);
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 30px 26px 26px;
-      text-align: center;
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.16);
-      position: relative;
-    }
-
-    .contact-card h3 {
-      margin: 0 0 12px;
-      font-family: "Cormorant Garamond", Garamond, Georgia, serif;
-      font-size: 1.55rem;
-      letter-spacing: 0;
-      text-transform: none;
-      font-weight: 500;
-    }
-
-    .contact-email {
-      display: block;
-      margin: 10px 0 22px;
-      font-family: Inter, Arial, sans-serif;
-      font-size: 0.76rem;
-      overflow-wrap: anywhere;
-    }
-
-    .contact-options {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .contact-option {
-      appearance: none;
-      border: 1px solid var(--ink);
-      border-radius: 999px;
-      background: var(--paper);
-      color: var(--ink);
-      padding: 10px 16px;
-      text-decoration: none;
-      font-family: Inter, Arial, sans-serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-    }
-
-    .contact-option.primary {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .contact-close {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      font-size: 1.45rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 6px;
-    }
-
-    .copy-status {
-      min-height: 1.3em;
-      margin: 14px 0 0;
-      font-family: Inter, Arial, sans-serif;
-      font-size: 0.62rem;
-      color: var(--muted);
-    }
-
-
-    /* Collection One orientation overlay */
-    .entry-overlay {
-      position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
-      padding: 24px; background: rgba(23,23,23,.28); backdrop-filter: blur(2px);
-      -webkit-backdrop-filter: blur(2px); z-index: 1200; opacity: 0; transition: opacity 260ms ease;
-    }
-    .entry-overlay.is-open { display:flex; opacity:1; }
-    .entry-card {
-      width:min(100%,570px); max-height:min(86svh,760px); overflow-y:auto;
-      background:rgba(255,255,255,.98); border:1px solid rgba(23,23,23,.10);
-      box-shadow:0 24px 80px rgba(0,0,0,.14); padding:52px 52px 46px;
-      position:relative; text-align:center; transform:translateY(8px); transition:transform 260ms ease;
-    }
-    .entry-overlay.is-open .entry-card { transform:translateY(0); }
-    .entry-eyebrow { margin:0 0 24px; color:var(--verm); font-family:Inter,Arial,sans-serif; font-size:.64rem; font-style:italic; letter-spacing:.13em; text-transform:uppercase; }
-    .entry-copy { max-width:430px; margin:0 auto; font-size:clamp(1.08rem,2.4vw,1.28rem); line-height:1.58; }
-    .entry-copy p { margin-bottom:1.05em; }
-    .entry-copy .entry-list { line-height:1.5; margin-bottom:1.25em; }
-    .entry-copy .entry-key { font-weight:600; }
-    .entry-copy .entry-signature { font-style:italic; }
-    .brush-close { appearance:none; border:0; background:transparent; position:absolute; top:17px; right:18px; width:38px; height:38px; padding:7px; cursor:pointer; border-radius:50%; }
-    .brush-close::before,.brush-close::after { content:''; position:absolute; left:8px; top:18px; width:23px; height:2.5px; background:var(--verm); border-radius:70% 35% 60% 40%; transform-origin:center; opacity:.9; }
-    .brush-close::before { transform:rotate(44deg) scaleX(1.02); }
-    .brush-close::after { transform:rotate(-48deg) scaleX(.94); top:17px; }
-    .brush-close:hover::before,.brush-close:hover::after { opacity:1; }
-    .brush-close:focus-visible { outline:1px solid var(--verm); outline-offset:3px; }
-    body.entry-overlay-open { overflow:hidden; }
-
-    .entry-progress {
-      position: sticky; top: 74px; float: right; margin-right: -34px; width: 3px; height: 96px;
-      background: rgba(166, 43, 32, 0.14); border-radius: 999px; z-index: 2; pointer-events: none;
-    }
-    .entry-progress-mark { display:block; width:3px; height:28px; background:var(--verm); border-radius:65% 40% 70% 35%; transform:translateY(0); transition:transform 100ms linear; opacity:.85; }
-    .entry-enter { appearance:none; border:0; background:transparent; color:var(--verm); margin:8px auto 0; padding:10px 14px; display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; font-family:Inter,Arial,sans-serif; font-size:.68rem; letter-spacing:.09em; text-transform:uppercase; }
-    .entry-enter-arrow { position:relative; width:30px; height:16px; display:inline-block; transition:transform 160ms ease; }
-    .entry-enter-arrow::before { content:""; position:absolute; left:1px; top:7px; width:24px; height:2px; background:var(--verm); border-radius:70% 30% 65% 35%; transform:rotate(-1deg); }
-    .entry-enter-arrow::after { content:""; position:absolute; right:1px; top:3px; width:9px; height:9px; border-top:2px solid var(--verm); border-right:2px solid var(--verm); transform:rotate(45deg); border-radius:10% 35% 10% 10%; }
-    .entry-enter:hover .entry-enter-arrow { transform:translateX(2px); }
-    .entry-enter:focus-visible { outline:1px solid var(--verm); outline-offset:3px; border-radius:999px; }
-
-    @media (max-width: 640px) {
-      body { font-size: 19px; }
-      .page { padding: 58px 20px; }
-      .hero-enso { width: min(90vw, 430px); margin-bottom: -18px; }
-      .enso { width: min(92vw, 500px); max-height: none; }
-      .collection-list a { grid-template-columns: 62px 1fr; }
-      .actions { flex-direction: column; align-items: center; }
-      .button { min-width: 220px; }
-      .entry-card { padding: 44px 30px 30px; max-height: 90svh; }
-      .entry-copy { font-size: 1.02rem; line-height: 1.5; }
-      .entry-copy p { margin-bottom: .88em; }
-      .entry-eyebrow { margin-bottom: 18px; }
-      .entry-progress { top: 60px; margin-right: -19px; height: 78px; }
-      .entry-progress-mark { height: 22px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .button { transition: none; }
-    }
-
-    .reciprocity-player { display:flex; flex-direction:column; align-items:center; gap:10px; }
-    .reciprocity-line { display:block; }
-    .audio-control {
-      appearance:none; border:0; background:transparent; color:var(--verm);
-      min-width:112px; min-height:44px; padding:8px 14px; border-radius:999px;
-      display:inline-flex; align-items:center; justify-content:center; gap:7px;
-      cursor:pointer; font-family:Inter,Arial,sans-serif; font-size:.68rem;
-      font-style:normal; font-weight:500; letter-spacing:.05em; line-height:1;
-      transition:background 160ms ease,transform 160ms ease;
-    }
-    .audio-control:hover { background:rgba(166,43,32,.07); }
-    .audio-control:active { transform:scale(.98); }
-    .audio-control:focus-visible { outline:1px solid var(--verm); outline-offset:3px; }
-    .audio-control-icon { font-family:Georgia,serif; font-size:1rem; line-height:1; }
-
-
-    /* Quiet afterthought tucked below the final page (#complete) */
-    .quiet-footliner {
-      width: 100%;
-      padding: 150px 24px 64px;
-      text-align: center;
-      background: var(--paper);
-      color: var(--muted);
-    }
-
-    .quiet-footliner-btn {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      padding: 6px 12px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: Inter, Arial, sans-serif;
-      font-size: 0.56rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-      opacity: 0.62;
-      transition: opacity 200ms ease, color 200ms ease;
-    }
-
-    .quiet-footliner-btn:hover,
-    .quiet-footliner-btn:focus-visible {
-      opacity: 1;
-      color: var(--verm);
-    }
-
-    .quiet-footliner-btn:focus-visible {
-      outline: 1px solid var(--verm);
-      outline-offset: 4px;
-      border-radius: 999px;
-    }
-
-    .quiet-footliner-deck {
-      position: relative;
-      width: 16px;
-      height: 22px;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
-    .quiet-footliner-deck span {
-      position: absolute;
-      inset: 0;
-      background: var(--paper);
-      border: 1px solid rgba(23, 23, 23, 0.25);
-      border-radius: 2px;
-      transition: transform 220ms ease, border-color 220ms ease;
-    }
-
-    .quiet-footliner-deck span:nth-child(1) {
-      transform: rotate(-7deg) translate(-1px, 1px);
-      opacity: 0.7;
-    }
-
-    .quiet-footliner-deck span:nth-child(2) {
-      transform: rotate(4deg) translate(1px, 0.5px);
-      opacity: 0.85;
-    }
-
-    .quiet-footliner-deck span:nth-child(3) {
-      transform: rotate(-1.5deg);
-      border-color: rgba(166, 43, 32, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .quiet-footliner-deck span:nth-child(3) img {
-      width: 10px;
-      height: 10px;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      opacity: 0.85;
-    }
-
-    .quiet-footliner-btn:hover .quiet-footliner-deck span:nth-child(3) {
-      transform: rotate(0deg) translateY(-1px);
-      border-color: var(--verm);
-    }
-
+  :root {
+    --paper: #ffffff;
+    --ink: #171717;
+    --muted: #77736b;
+    --line: rgba(23, 23, 23, 0.15);
+    --verm: #a62b20;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Cormorant Garamond", Garamond, Georgia, serif;
+    font-size: 20px;
+    line-height: 1.55;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-rendering: optimizeLegibility;
+  }
+
+  .top-bar {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px 24px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .return-link {
+    text-decoration: none;
+    color: var(--muted);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 180ms ease;
+  }
+
+  .return-link:hover {
+    color: var(--verm);
+  }
+
+  .brand-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--verm);
+    font-style: italic;
+  }
+
+  .brand-mark img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+  }
+
+  main {
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 24px 48px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .stage {
+    display: none;
+    width: 100%;
+    animation: fadeIn 320ms ease forwards;
+  }
+
+  .stage.is-active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: Inter, Arial, sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--verm);
+    font-style: italic;
+    margin: 0 0 14px;
+  }
+
+  h1 {
+    font-weight: 500;
+    font-size: clamp(2.4rem, 6vw, 4rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+  }
+
+  h2 {
+    font-weight: 500;
+    font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 16px;
+  }
+
+  .lead {
+    max-width: 520px;
+    font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+    color: #2b2a27;
+    margin: 0 0 28px;
+  }
+
+  .hero-enso {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    margin-bottom: 14px;
+    opacity: 0.9;
+  }
+
+  .btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 26px;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+    transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn.vermilion {
+    background: var(--verm);
+    border-color: var(--verm);
+    color: #ffffff;
+  }
+
+  .btn.ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: rgba(23, 23, 23, 0.28);
+  }
+
+  .btn.ghost:hover {
+    border-color: var(--verm);
+    color: var(--verm);
+  }
+
+  /* Moving Shuffle Ribbon */
+  .ribbon-viewport {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    height: 230px;
+    margin: 12px auto 26px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0) 14%, rgba(255,255,255,0) 86%, #ffffff 100%);
+  }
+
+  .ribbon-reticle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 124px;
+    height: 184px;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--verm);
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 3;
+    box-shadow: 0 0 0 4px rgba(166, 43, 32, 0.06);
+  }
+
+  .ribbon-track {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    will-change: transform;
+    padding-left: 50%;
+  }
+
+  .deck-card {
+    flex: 0 0 112px;
+    width: 112px;
+    height: 168px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid rgba(23, 23, 23, 0.22);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    transition: border-color 200ms ease, transform 200ms ease;
+  }
+
+  .deck-card img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  .deck-card.is-selected {
+    border-color: var(--verm);
+    transform: scale(1.03);
+  }
+
+  /* Revealed Pigment Card (iOS-safe direct solid fill) */
+  .pigment-stage {
+    margin: 8px auto 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .pigment-card {
+    width: 176px;
+    height: 256px;
+    border-radius: 14px;
+    border: 1px solid rgba(23, 23, 23, 0.14);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+    transition: transform 360ms ease;
+  }
+
+  .pigment-card.mini {
+    width: 84px;
+    height: 120px;
+    border-radius: 9px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.09);
+  }
+
+  .input-group {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 8px;
+  }
+
+  .text-input {
+    width: 100%;
+    padding: 13px 16px;
+    font-family: "Cormorant Garamond", Garamond, Georgia, serif;
+    font-size: 1.25rem;
+    color: var(--ink);
+    background: #ffffff;
+    border: 1px solid rgba(23, 23, 23, 0.28);
+    border-radius: 10px;
+    text-align: center;
+    outline: none;
+    transition: border-color 180ms ease;
+  }
+
+  .text-input:focus {
+    border-color: var(--verm);
+  }
+
+  .text-input::placeholder {
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .word-pill {
+    display: inline-block;
+    padding: 4px 14px;
+    border-bottom: 1px solid var(--verm);
+    color: var(--verm);
+    font-style: italic;
+    font-size: 1.35rem;
+    margin: 4px 0 16px;
+  }
+
+  /* Final Notice Card */
+  .notice-box {
+    width: 100%;
+    max-width: 540px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 34px 28px;
+    background: #ffffff;
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.04);
+    margin: 8px auto 24px;
+  }
+
+  .notice-box p {
+    margin: 0 0 14px;
+    font-size: 1.18rem;
+  }
+
+  .notice-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .notice-reflection {
+    margin: 18px 0;
+    padding: 16px 18px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    font-style: italic;
+    color: #2b2a27;
+  }
+
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .copy-feedback {
+    min-height: 1.4em;
+    margin-top: 12px;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 0.64rem;
+    letter-spacing: 0.05em;
+    color: var(--verm);
+  }
+
+  footer {
+    text-align: center;
+    padding: 18px 24px 28px;
+    font-family: Inter, Arial, sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .pigment-card {
+      width: 156px;
+      height: 226px;
+    }
+    .notice-box {
+      padding: 26px 20px;
+    }
+  }
 </style>
 </head>
 <body>
-<section class="page welcome" id="home">
-<div class="content">
-<img alt="Open Ensō brush circle" class="hero-enso" src="images/enso-reveal.png"/>
-<h1>Insights for<br/>Your Consideration</h1>
-<p class="subtitle">A practice of gently stretching perspective, one Insight at a time.</p>
-<div class="reciprocity reciprocity-player">
-<span class="reciprocity-line">The words give voice to the saxophone.</span>
-<button aria-label="Listen to the welcome audio" class="audio-control" id="welcome-audio-trigger" type="button">
-<span aria-hidden="true" class="audio-control-icon">♪</span>
-<span class="audio-control-label">Listen</span>
-</button>
-<span class="reciprocity-line">The saxophone gives voice to the words.</span>
-</div>
-<audio id="welcome-audio" preload="none">
-<source src="Welcome.wav" type="audio/wav"/>
-</audio>
-<p class="cover-invitation">Each piece offers an Insight and leaves space for your own Reflection.</p>
-<div class="actions">
-<a class="button secondary" href="#manifesto">Read the Manifesto</a>
-<a class="button primary collection-entry-trigger" href="#collection">Enter Collection One</a>
-</div>
-<p class="creator"><span class="creator-label">Created and performed by</span><span class="creator-name">Daniele dell’Erba · FlowSax</span></p>
-</div>
-</section>
-<section class="page manifesto" id="manifesto">
-<div class="content">
-<p class="eyebrow">Manifesto</p>
-<p><em>Insights for Your Consideration</em> is an invitation.</p>
-<p>It has no intention to persuade.<br/>To instruct.<br/>Or to correct.</p>
-<p>It is simply a practice<br/>of gently stretching perspective,<br/>one Insight at a time.</p>
-<p>Neither a lecture,<br/>nor spoken-word poetry,<br/>nor a concert.</p>
-<p>It lives somewhere between them.</p>
-<p>Words.<br/>Music.<br/>Saxophone.<br/>Silence.</p>
-<p>Not one illustrating another,<br/>but each giving voice — and space — to the others.</p>
-<p>Together, they create the conditions<br/>for <em>your Reflection</em> to emerge.</p>
-<p>These Insights come from lived experience.</p>
-<p>From things I have noticed,<br/>questioned,<br/>experienced,<br/>and sometimes simply wondered about.</p>
-<p>They make no claim to be universal.</p>
-<p>They are simply Insights<br/>gathered along the way,<br/>offered for your consideration.</p>
-<p>Your Reflection can take<br/>whatever form feels natural to you.</p>
-<p>There is no particular question to answer.</p>
-<p>If something arises,<br/>let it stay with you.</p>
-<p>Notice what happens<br/>when it meets what comes next.</p>
-<p>Each Insight can stand on its own.</p>
-<p>And each is part of something larger.</p>
-<p>One Reflection may lead to another.</p>
-<p>Several may begin<br/>to speak to one another.</p>
-<p>Until, perhaps,<br/>what seemed like separate Insights<br/>begins to reveal something larger.</p>
-<p>A Reflection may belong<br/>to a single Insight.</p>
-<p>Or to the Collection as a whole.</p>
-<p>Either way, it is yours.</p>
-<p><em>The Insights begin with me.<br/>The Reflection continues with you.</em></p>
-<p>And should you choose to share it,</p>
-<p><em>the conversation continues.</em></p>
-<p><em>…or not.</em></p>
-<div class="next"><a class="collection-entry-trigger" href="#collection">Enter Collection One ↓</a></div>
-</div>
-</section>
-<section class="page collection-intro" id="collection">
-<div class="content">
-<p class="eyebrow">Collection One</p>
-<ol class="collection-list">
-<li><a href="#one-1"><span class="num">ONE.1</span><span class="title">Start Here. Or Not.</span></a></li>
-<li><a href="#one-2"><span class="num">ONE.2</span><span class="title">Call It Into Being</span></a></li>
-<li><a href="#one-3"><span class="num">ONE.3</span><span class="title">Let There Be…</span></a></li>
-<li><a href="#one-4"><span class="num">ONE.4</span><span class="title">My Cat, My Dog, Chess &amp; Tetris</span></a></li>
-<li><a href="#one-5"><span class="num">ONE.5</span><span class="title">The Way of the Flow</span></a></li>
-<li><a href="#one-6"><span class="num">ONE.6</span><span class="title">The Ongoing Conversation</span></a></li>
-<li><a href="#one-7"><span class="num">ONE.7</span><span class="title">SUM + ARISE</span></a></li>
-</ol>
-</div>
-</section>
-<section class="page" id="one-1">
-<div class="content">
-<img alt="Ensō progression for ONE.1" class="enso" src="images/enso-e1.png"/>
-<p class="eyebrow">ONE.1</p>
-<h2>Start Here. Or Not.</h2>
-<div class="spoken">
-<p>We tell ourselves<br/>we’re in pursuit of understanding.</p>
-<p>Yet often,<br/>we settle for the <em>illusion of certainty.</em></p>
-<p>Certainty about what’s happening.<br/>About what’s going to happen.<br/>Above all,<br/>about who we are.</p>
-<p>Somewhere along the way,<br/>our beliefs begin to take hold<br/>of our identity.</p>
-<p>But what if certainty is familiarity<br/>mistaken for truth?</p>
-<p>What if strength<br/>is holding an idea<br/>without letting<br/><em>it</em><br/>hold you?</p>
-<span class="long-breath"></span>
-<p>Now,<br/>imagine expressing one of your most deeply held convictions.</p>
-<p>Clearly.<br/>Articulately.<br/>Unapologetically.</p>
-<p>Hold it with all your heart.</p>
-<span class="long-breath"></span>
-<p>Then,<br/>leave just enough room<br/>for a heartbeat of doubt.</p>
-<p>Two quiet words<br/>that almost smile back at us.</p>
-<p><em>“…or not.”</em></p>
-<p>A gentle invitation<br/>to leave room<br/>for what else might be true.</p>
-<p>Because those two little words<br/>make space<br/>for two bigger ones.</p>
-<p>Humility.</p>
-<p>And courage.</p>
-<p>The humility to accept<br/>that you might be wrong.</p>
-<p>The courage<br/>to keep exploring<br/>beyond what feels familiar.</p>
-<span class="long-breath"></span>
-<p>After all,<br/>we’ve all been certain about things<br/>that later made less sense<br/>than they once did.</p>
-<p>So the next time you find yourself saying,<br/><em>“This is how the world works.”</em></p>
-<p>Consider<br/>adding those two quiet words.</p>
-<p><em>“…or not.”</em></p>
-<p>♪</p>
-<p>That’s all it takes<br/>to soften the edges<br/>of your convictions.</p>
-<p>So that new meaning<br/>may begin to emerge.</p>
-<span class="long-breath"></span>
-<p><em>…or not.</em></p>
-</div>
-<div class="next"><a href="#one-2">Next Insight →</a></div>
-</div>
-</section>
-<section class="page" id="one-2">
-<div class="content">
-<img alt="Ensō progression for ONE.2" class="enso" src="images/enso-e2.png"/>
-<p class="eyebrow">ONE.2</p>
-<h2>Call It Into Being</h2>
-<div class="spoken">
-<p>Most people think<br/>a name<br/>comes at the end.</p>
-<p>Once<br/>a creation<br/>has taken shape.</p>
-<p>Almost<br/>as an afterthought.</p>
-<p><em>“Mmmh… what shall I call it now?”</em></p>
-<p>As though<br/>the name simply captures<br/>whatever<br/>it became.</p>
-<p>I’d like you to consider<br/>the opposite.</p>
-<p>When<br/>an intuition<br/>begins<br/>to take shape…</p>
-<p><em>Pause.</em></p>
-<p><em>Listen.</em></p>
-<p>Until<br/>one name<br/>begins<br/>to feel like<br/>its centre of gravity.</p>
-<p>A place<br/>from which<br/>to start<br/>the conversation<br/>and give it<br/>a sense<br/>of direction.</p>
-<span class="long-breath"></span>
-<p>A name<br/>at the end<br/>answers<br/>a question.</p>
-<p><em>“What has this become?”</em></p>
-<p>At the beginning<br/>it asks<br/>another.</p>
-<p><em>“What belongs here?”</em></p>
-<p>It keeps<br/>the conversation<br/>centred.</p>
-<p>Everything else<br/>can find<br/>its place<br/>around it.</p>
-<p>From there,<br/>an emerging intuition<br/>calls itself<br/>into being.</p>
-<p><em>An Insight<br/>for Your Consideration.</em></p>
-<span class="long-breath"></span>
-<p>We live<br/>at a time<br/>when the gap<br/>between<br/>possibility<br/>and reality<br/>has never been<br/>easier<br/>to bridge.</p>
-<p>And when<br/>every new possibility<br/>invites<br/>another.</p>
-<p>It’s never been<br/>easier<br/>to take<br/>a new path.</p>
-<p>Perhaps<br/>that’s why<br/>where we begin<br/>matters<br/>more than ever.</p>
-<span class="long-breath"></span>
-<p>Call<br/>a name<br/>into being.</p>
-<p>And witness<br/>what, in turn,<br/><em>it</em><br/>calls<br/>into being.</p>
-<p><em>…or not.</em></p>
-</div>
-<div class="next"><a href="#one-3">Next Insight →</a></div>
-</div>
-</section>
-<section class="page" id="one-3">
-<div class="content">
-<img alt="Ensō progression for ONE.3" class="enso" src="images/enso-e3.png"/>
-<p class="eyebrow">ONE.3</p>
-<h2>Let There Be…</h2>
-<div class="spoken">
-<p>Darkness.</p>
-<p>When darkness comes,<br/>be still.</p>
-<p>Just for a moment.</p>
-<p><em>Breathe.</em></p>
-<p>Let your eyes adjust.</p>
-<p>Darkness changes everything<br/>without changing anything.</p>
-<p>It asks something different of us.</p>
-<p>When sight falls away,<br/>so do many of the choices it offers.</p>
-<p>Not because there is less around you,<br/>but because there is less<br/>pulling you away from yourself.</p>
-<p>Something deeper<br/>comes into view.</p>
-<p>Just like dancing blindfolded.</p>
-<p>You don’t have to stop moving.<br/>You move differently.</p>
-<p>More quietly.<br/>More intentionally.</p>
-<p>When your eyes can no longer lead,<br/>the rest of you<br/>begins to.</p>
-<p>Darkness doesn’t change the world.<br/>It changes you.</p>
-<p>And that changes<br/>how you meet it.</p>
-<p>Perhaps darkness<br/>is not something to overcome.</p>
-<p>It is simply<br/>the absence of light.</p>
-<p>So rather than fight the darkness,<br/>find your way back<br/>to the light.</p>
-<p>And suddenly,<br/>darkness has nowhere to hide.</p>
-<span class="long-breath"></span>
-<p>When darkness comes,<br/>be still.</p>
-<p>Just for a moment.</p>
-<p><em>Breathe.</em></p>
-<p>Smile.</p>
-<p>Because you can hide everything<br/>in darkness<br/>except light itself.</p>
-<span class="long-breath"></span>
-<p>Let there be light.</p>
-<p>…and the <em>Reflection</em><br/>it brings.</p>
-<p><em>…or not.</em></p>
-</div>
-<div class="next"><a href="#one-4">Next Insight →</a></div>
-</div>
-</section>
-<section class="page" id="one-4">
-<div class="content">
-<img alt="Ensō progression for ONE.4" class="enso" src="images/enso-e4.png"/>
-<p class="eyebrow">ONE.4</p>
-<h2>My Cat, My Dog,<br/>Chess &amp; Tetris</h2>
-<div class="spoken">
-<p>Think ahead.</p>
-<p>Plan carefully.</p>
-<p>Anticipate<br/>what may follow.</p>
-<p>There are moments<br/>when that is exactly<br/>what life<br/>asks of us.</p>
-<p>My cat,<br/><em>Gigimo</em>,<br/>played Chess.</p>
-<p>Patient.<br/>Deliberate.<br/>Always<br/>a few moves ahead.</p>
-<p>Then there’s<br/><em>Norbert, my dog.</em></p>
-<p><em>Norbert</em><br/>plays Tetris.</p>
-<p>When life<br/>brings him<br/>something new,</p>
-<p>he doesn’t worry<br/>too much<br/>about what comes next.</p>
-<p>He meets it.<br/>He greets it.</p>
-<p>He plays with it…<br/>until whatever <em>is</em><br/>finds its place.</p>
-<p>Content with what is,<br/>and ready for what’s to come.</p>
-<p>Chess is elegant.</p>
-<p>Tetris is fluid.</p>
-<p>Both are valuable ways<br/>of meeting life.</p>
-<span class="long-breath"></span>
-<p>So before asking,<br/><em>“What’s<br/>my next move?”</em></p>
-<p>perhaps ask,<br/><em>“What game<br/>am I playing?”</em></p>
-<p><em>…or not.</em></p>
-</div>
-<div class="next"><a href="#one-5">Next Insight →</a></div>
-</div>
-</section>
-<section class="page" id="one-5">
-<div class="content">
-<img alt="Ensō progression for ONE.5" class="enso" src="images/enso-e5.png"/>
-<p class="eyebrow">ONE.5</p>
-<h2>The Way of the Flow</h2>
-<div class="spoken"><p>You must get it done.</p><p>Because you have to…</p><p>or because<br/>you want to.</p><p>So you prepare.<br/>You focus.</p><p>Control tightens.</p><p>And yet…</p><p>the harder you try…</p><p>the more you get<br/>in your own way.</p><p>You try<br/>to stop trying.</p><p>But you are still trying.</p><p>Then<br/>you remember<br/>to breathe.</p><p>Control<br/>learns to let go.</p><p>Intention…<br/>without tension.</p><p>Movement…<br/>rooted in stillness…</p><p>along the path<br/>of the Tao:</p><p><em>Wu Wei —<br/>effortless action.</em></p><p>So…<br/>when your turn comes…</p><p>consider<br/>letting go…</p><p>and allow<br/>the doing<br/>to morph<br/>into being.</p><p><em>Wu Wei…<br/>all the way.</em></p><p><em>…or not.</em></p></div>
-<div class="next"><a href="#one-6">Next Insight →</a></div>
-</div>
-</section>
-<section class="page" id="one-6">
-<div class="content">
-<img alt="Ensō progression for ONE.6" class="enso" src="images/enso-e6.png"/>
-<p class="eyebrow">ONE.6</p>
-<h2>The Ongoing Conversation</h2>
-<div class="spoken">
-<p>Every<br/>word<br/>matters.</p>
-<p>Yet<br/>one word<br/>on its own<br/>is only a beginning.</p>
-<p>It<br/>awaits<br/>to be met.</p>
-<p>One word<br/>invites another.</p>
-<p>One note<br/>makes space<br/>for the next.</p>
-<p>A question<br/>invites an answer.</p>
-<p>An answer<br/>invites the next question.</p>
-<span class="long-breath"></span>
-<p>Why?</p>
-<p>Perhaps because…<br/>the universe<br/>is<br/>in conversation<br/>with itself.</p>
-<p>Word by word.<br/>Note by note.<br/>Insight by Insight.</p>
-<p>Creating space<br/>for itself<br/>to grow<br/>just a little more<br/>aware<br/>of what<br/>it is becoming.</p>
-<p>That’s why<br/>every word,<br/>every voice,<br/>matters.</p>
-<p>Mine.<br/>Yours.</p>
-<span class="long-breath"></span>
-<p>And with that,<br/>my Insight<br/>is complete.</p>
-<p>Space.</p>
-<p>For your Reflection<br/>to<br/>unfold.</p>
-<span class="long-breath"></span>
-<p>So let<br/>that<br/>be<br/>my last<br/><em>word.</em></p>
-<p>…</p>
-<p><em>Or not.</em></p>
-</div>
-<div class="next"><a href="#one-7">Enter the Reveal →</a></div>
-</div>
-</section>
-<section class="page" id="one-7">
-<div class="content">
-<img alt="Ensō for ONE.7, the Reveal" class="enso" src="images/enso-reveal.png"/>
-<p class="eyebrow">ONE.7</p>
-<h2>SUM + ARISE</h2>
-<div class="spoken">
-<p>1 + 2 + 3 + 4 + 5 + 6 = 7 = <em>ONE</em></p>
-<p>Doesn’t make much sense,<br/>does it?</p>
-<p>Until<br/>you stop counting<br/>and start noticing.</p>
-<p>What appeared<br/>to be six separate Insights<br/>was quietly<br/>revealing itself<br/>as one<br/><em>Conversation.</em></p>
-<span class="long-breath"></span>
-<p>Certainty<br/>and possibility.</p>
-<p>Darkness<br/>and light.</p>
-<p>Chess<br/>and Tetris.</p>
-<p>Being<br/>and doing.</p>
-<p>Conversation<br/>and awareness.</p>
-<p>None<br/>stood alone.</p>
-<p>Each Insight<br/>invited<br/>a Reflection.</p>
-<p>Each Reflection<br/>prepared<br/>the next.</p>
-<span class="long-breath"></span>
-<p>So there is no need<br/>to add anything more.</p>
-<p>Only this final,<br/>gentle stretch<br/>of perspective,<br/>to see how it all<br/>comes together.</p>
-<p>Now<br/>fully<br/>called<br/>into being.</p>
-<p>Its name…</p>
-<p><em>Collection One.</em></p>
-<span class="long-breath"></span>
-<p>This conversation<br/>began<br/>with<br/><em>“Start Here.”</em></p>
-<p>And now, the conversation<br/>has come full circle,<br/>reaching, through <em>silence</em>,<br/>its natural… __________</p>
-<span class="long-breath"></span>
-<p><em>Or not.</em></p>
-</div>
-<div class="next"><a href="#complete">Complete the Circle ↓</a></div>
-</div>
-</section>
-<section class="page final-page" id="complete">
-<div class="content">
-<img alt="Complete Ensō" class="enso-complete" src="images/enso-complete-final.png"/>
-<div aria-label="Collection ONE of an open-ended number of collections" class="seal">
-<span>ONE</span>
-<span>N</span>
-</div>
-<p class="contact-invitation">To share your Reflection, or simply get in touch…</p>
-<p><a class="contact-link" href="#contact" id="contact-trigger">Click here. <em>Or not.</em></a></p>
-<p class="creator"><span class="creator-label">Created and performed by</span><span class="creator-name">Daniele dell’Erba · FlowSax</span></p>
-</div>
-</section>
-<footer class="quiet-footliner" aria-label="Afterthought">
-  <button aria-label="Open ChromaticTarot experiment" class="quiet-footliner-btn" id="chromatic-portal-trigger" type="button">
-    <span aria-hidden="true" class="quiet-footliner-deck">
-      <span></span>
-      <span></span>
-      <span><img alt="" src="images/enso-reveal.png"/></span>
+  <header class="top-bar">
+    <a class="return-link" href="index.html">← Return to Insights</a>
+    <span class="brand-mark">
+      <img alt="" src="images/enso-reveal.png"/>
+      <span>ChromaticTarot</span>
     </span>
-    <span>ChromaticTarot</span>
-  </button>
-</footer>
+  </header>
 
-<div aria-hidden="true" aria-labelledby="entry-title" class="entry-overlay" id="entry-overlay" role="dialog">
-  <div class="entry-card" id="entry-card">
-    <button aria-label="Close and enter Collection One" class="brush-close" id="entry-close" type="button"></button>
-    <div aria-hidden="true" class="entry-progress"><span class="entry-progress-mark" id="entry-progress-mark"></span></div>
-    <p class="entry-eyebrow" id="entry-title">Before you enter</p>
-    <div class="entry-copy">
-      <p>Take a moment to tune in.</p>
-      <p>As you move through the Insights,<br/>notice not only what you read,<br/>but what it brings up in you.</p>
-      <p class="entry-list">A thought.<br/>A feeling.<br/>A question.<br/>A memory.<br/>Another way of seeing.</p>
-      <p class="entry-key">Let your Reflection take whatever form feels natural to you.</p>
-      <p>Simply tune in<br/>and notice what arises.</p>
-      <p class="entry-key">This is where your Reflection begins.</p>
-      <p class="entry-signature">The Insights begin with me.<br/>The Reflection continues with you.</p>
-      <p>And if you choose to share it,<br/><em>the conversation continues.</em></p>
-      <p><em>…or not.</em></p>
-      <button aria-label="Enter Collection One" class="entry-enter" id="entry-enter" type="button"><span>Enter</span><span aria-hidden="true" class="entry-enter-arrow"></span></button>
-    </div>
-  </div>
-</div>
+  <main>
+    <!-- STAGE 1: INTRO & LOCK-IN -->
+    <section class="stage is-active" id="stage-intro">
+      <img alt="Open Ensō circle" class="hero-enso" src="images/enso-reveal.png"/>
+      <p class="eyebrow">Visual Chromatism</p>
+      <h1>ChromaticTarot</h1>
+      <p class="lead">
+        Hold one real situation in mind—work, love, a decision, whatever is quietly asking for your attention. Don’t name it out loud yet.
+      </p>
+      <button class="btn vermilion" id="btn-begin" type="button">Shuffle the Deck</button>
+    </section>
 
-<div aria-hidden="true" aria-labelledby="contact-title" class="contact-modal" id="contact-modal" role="dialog">
-<div class="contact-card">
-<button aria-label="Close contact options" class="contact-close" id="contact-close" type="button">×</button>
-<h3 id="contact-title">Get in touch</h3>
-<p>Write whatever you like—a Reflection, a booking enquiry, or simply hello.</p>
-<span class="contact-email">flowsaxme@gmail.com</span>
-<div class="contact-options">
-<a class="contact-option primary" href="mailto:flowsaxme@gmail.com?subject=Insights%20for%20Your%20Consideration">Open email</a>
-<a class="contact-option" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=flowsaxme%40gmail.com&amp;su=Insights%20for%20Your%20Consideration" rel="noopener noreferrer" target="_blank">Open Gmail</a>
-<button class="contact-option" id="copy-email" type="button">Copy address</button>
-</div>
-<p aria-live="polite" class="copy-status" id="copy-status"></p>
-</div>
-</div>
+    <!-- STAGE 2: MOVING SHUFFLE RIBBON -->
+    <section class="stage" id="stage-shuffle">
+      <p class="eyebrow">Step One · Chance</p>
+      <h2>Stop the deck when it feels right.</h2>
+      <p class="lead" style="margin-bottom:14px;">Tap anywhere on the cards—or press the button below.</p>
+      <div aria-label="Moving deck of cards — tap to stop and draw" class="ribbon-viewport" id="ribbon-viewport" role="button" tabindex="0">
+        <div aria-hidden="true" class="ribbon-reticle"></div>
+        <div class="ribbon-track" id="ribbon-track"></div>
+      </div>
+      <button class="btn vermilion" id="btn-stop" type="button">Stop &amp; Draw</button>
+    </section>
 
-<div aria-hidden="true" aria-labelledby="chromatic-threshold-title" class="entry-overlay" id="chromatic-overlay" role="dialog">
-  <div class="entry-card" id="chromatic-card">
-    <button aria-label="Close ChromaticTarot threshold" class="brush-close" id="chromatic-close" type="button"></button>
-    <p class="entry-eyebrow" id="chromatic-threshold-title">ChromaticTarot</p>
-    <div class="entry-copy">
-      <p>Between musical and visual chromatism<br/>sits a quick experiment between magic and psychology.</p>
-      <p>A random chromatic choice<br/>meets what’s on your mind.</p>
-      <p class="entry-key">No fortune-telling. No hidden meanings in the cards.</p>
-      <p>Pick a colour—and let your insight arise.</p>
-      <p><em>…or not.</em></p>
-      <a aria-label="Enter ChromaticTarot" class="entry-enter" href="chromatic-tarot.html" style="text-decoration:none;"><span>Enter</span><span aria-hidden="true" class="entry-enter-arrow"></span></a>
-    </div>
-  </div>
-</div>
+    <!-- STAGE 3: REVEAL & FIRST STRIKE -->
+    <section class="stage" id="stage-reveal">
+      <p class="eyebrow">Step Two · First Strike</p>
+      <div class="pigment-stage">
+        <div aria-label="Drawn colour card" class="pigment-card" id="revealed-swatch" role="img"></div>
+      </div>
+      <h2>Forget your situation for five seconds.</h2>
+      <p class="lead" style="margin-bottom:14px;">What is the very first word, mood, or energy this colour brings up?</p>
+      <div class="input-group">
+        <input autocomplete="off" class="text-input" id="input-association" maxlength="60" placeholder="e.g. quiet urgency, warmth, distance…" type="text"/>
+        <button class="btn vermilion" disabled id="btn-to-reframe" type="button">Look Through This Lens</button>
+      </div>
+    </section>
 
-<script>
-  const welcomeAudioTrigger = document.getElementById('welcome-audio-trigger');
-  const welcomeAudio = document.getElementById('welcome-audio');
-  const welcomeAudioIcon = welcomeAudioTrigger.querySelector('.audio-control-icon');
-  const welcomeAudioLabel = welcomeAudioTrigger.querySelector('.audio-control-label');
-  let welcomeAudioHasStarted = false;
+    <!-- STAGE 4: THE REFRAME -->
+    <section class="stage" id="stage-reframe">
+      <p class="eyebrow">Step Three · The Reframe</p>
+      <div class="pigment-card mini" id="mini-swatch"></div>
+      <div class="word-pill" id="display-association"></div>
+      <h2>Now return to what was on your mind.</h2>
+      <p class="lead" style="margin-bottom:14px;">
+        Look at that situation through the lens of <strong id="inline-association"></strong>. How do you see it differently now—and what might you do or approach differently next?
+      </p>
+      <div class="input-group">
+        <input autocomplete="off" class="text-input" id="input-insight" maxlength="160" placeholder="Write one honest sentence (optional)…" type="text"/>
+        <button class="btn vermilion" id="btn-to-notice" type="button">Complete the Experiment</button>
+      </div>
+    </section>
 
-  function setWelcomeAudioControl(state) {
-    if (state === 'playing') {
-      welcomeAudioIcon.textContent = 'Ⅱ';
-      welcomeAudioLabel.textContent = 'Pause';
-      welcomeAudioTrigger.setAttribute('aria-label', 'Pause the welcome audio');
-    } else if (state === 'paused' && welcomeAudioHasStarted && welcomeAudio.currentTime > 0) {
-      welcomeAudioIcon.textContent = '▶';
-      welcomeAudioLabel.textContent = 'Continue';
-      welcomeAudioTrigger.setAttribute('aria-label', 'Continue the welcome audio');
-    } else {
-      welcomeAudioIcon.textContent = '♪';
-      welcomeAudioLabel.textContent = 'Listen';
-      welcomeAudioTrigger.setAttribute('aria-label', 'Listen to the welcome audio');
+    <!-- STAGE 5: THE NOTICE (REVEAL OF THE MECHANISM) -->
+    <section class="stage" id="stage-notice">
+      <p class="eyebrow">Notice</p>
+      <h2>The card was only pigment.</h2>
+      <div class="notice-box">
+        <div class="pigment-card mini" id="final-swatch" style="margin:0 auto 18px;"></div>
+        <p>There was no fate in the deck, and no hidden meaning assigned to this colour.</p>
+        <div class="notice-reflection" id="final-summary-text"></div>
+        <p>You brought the meaning. The colour simply interrupted your habit of looking—and let your own insight arise.</p>
+        <p><em>…or not.</em></p>
+      </div>
+      <div class="action-row">
+        <button class="btn" id="btn-copy" type="button">Copy Reflection</button>
+        <button class="btn ghost" id="btn-again" type="button">Draw Again</button>
+      </div>
+      <p aria-live="polite" class="copy-feedback" id="copy-feedback"></p>
+    </section>
+  </main>
+
+  <footer>Insights for Your Consideration · Daniele dell’Erba</footer>
+
+  <script>
+    const PALETTE = [
+      { name: "Vermilion", hex: "#a62b20" },
+      { name: "Burnt Ochre", hex: "#c86d2d" },
+      { name: "Saffron", hex: "#e2a72e" },
+      { name: "Chartreuse", hex: "#a8b832" },
+      { name: "Forest Emerald", hex: "#1f5e43" },
+      { name: "Deep Teal", hex: "#1b5e6b" },
+      { name: "Cobalt", hex: "#1e4fa3" },
+      { name: "Midnight Indigo", hex: "#23295c" },
+      { name: "Bruised Plum", hex: "#5c2751" },
+      { name: "Dusty Rose", hex: "#c77d82" },
+      { name: "Terracotta", hex: "#b8543d" },
+      { name: "Warm Sand", hex: "#dfd3be" },
+      { name: "Pale Ash", hex: "#c9cbc8" },
+      { name: "Slate", hex: "#4a535e" },
+      { name: "Obsidian", hex: "#1c1c1e" }
+    ];
+
+    let shuffledDeck = [];
+    let animId = null;
+    let offsetPx = 0;
+    let isRunning = false;
+    let selectedColor = PALETTE[0];
+    let userAssociation = "";
+    let userInsight = "";
+
+    const stages = {
+      intro: document.getElementById("stage-intro"),
+      shuffle: document.getElementById("stage-shuffle"),
+      reveal: document.getElementById("stage-reveal"),
+      reframe: document.getElementById("stage-reframe"),
+      notice: document.getElementById("stage-notice")
+    };
+
+    function showStage(key) {
+      Object.values(stages).forEach(el => el.classList.remove("is-active"));
+      stages[key].classList.add("is-active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  }
 
-  welcomeAudioTrigger.addEventListener('click', () => {
-    if (welcomeAudio.paused) {
-      welcomeAudioHasStarted = true;
-      welcomeAudio.play().then(() => setWelcomeAudioControl('playing')).catch((error) => {
-        console.error('Welcome audio could not play:', error);
-        setWelcomeAudioControl('ready');
+    function fisherYates(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    const ribbonTrack = document.getElementById("ribbon-track");
+    const ribbonViewport = document.getElementById("ribbon-viewport");
+    const CARD_STEP = 128; // 112px card + 16px gap
+
+    function buildRibbon() {
+      shuffledDeck = fisherYates(PALETTE);
+      ribbonTrack.innerHTML = "";
+      // Repeat shuffled deck 4 times for seamless continuous loop
+      const loopList = [...shuffledDeck, ...shuffledDeck, ...shuffledDeck, ...shuffledDeck];
+      loopList.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "deck-card";
+        card.dataset.index = idx % shuffledDeck.length;
+        const img = document.createElement("img");
+        img.src = "images/enso-reveal.png";
+        img.alt = "";
+        card.appendChild(img);
+        ribbonTrack.appendChild(card);
       });
-    } else {
-      welcomeAudio.pause();
-      setWelcomeAudioControl('paused');
+      // Start at a random offset within the first cycle
+      offsetPx = Math.floor(Math.random() * shuffledDeck.length) * CARD_STEP;
+      isRunning = true;
+      lastTime = performance.now();
+      animId = requestAnimationFrame(tickRibbon);
     }
-  });
 
-  welcomeAudio.addEventListener('play', () => setWelcomeAudioControl('playing'));
-  welcomeAudio.addEventListener('pause', () => {
-    if (!welcomeAudio.ended) setWelcomeAudioControl('paused');
-  });
-  welcomeAudio.addEventListener('ended', () => {
-    welcomeAudioHasStarted = false;
-    welcomeAudio.currentTime = 0;
-    setWelcomeAudioControl('ready');
-  });
+    let lastTime = 0;
+    function tickRibbon(now) {
+      if (!isRunning) return;
+      const dt = Math.min(40, now - lastTime);
+      lastTime = now;
+      offsetPx += dt * 0.24;
+      const cycleWidth = shuffledDeck.length * CARD_STEP;
+      if (offsetPx >= cycleWidth * 2) {
+        offsetPx -= cycleWidth;
+      }
+      ribbonTrack.style.transform = `translate3d(${-offsetPx}px, 0, 0)`;
+      animId = requestAnimationFrame(tickRibbon);
+    }
 
+    function stopAndDraw() {
+      if (!isRunning) return;
+      isRunning = false;
+      if (animId) cancelAnimationFrame(animId);
 
-  const collectionEntryTriggers = document.querySelectorAll('.collection-entry-trigger');
-  const entryOverlay = document.getElementById('entry-overlay');
-  const entryClose = document.getElementById('entry-close');
-  const entryCard = document.getElementById('entry-card');
-  const entryEnter = document.getElementById('entry-enter');
-  const entryProgressMark = document.getElementById('entry-progress-mark');
-  let pendingCollectionTarget = '#collection';
+      // Snap cleanly to the card nearest the center reticle
+      const snappedIndex = Math.round((offsetPx - 56) / CARD_STEP);
+      const targetOffset = snappedIndex * CARD_STEP + 56;
+      ribbonTrack.style.transition = "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)";
+      ribbonTrack.style.transform = `translate3d(${-targetOffset}px, 0, 0)`;
 
+      const cards = ribbonTrack.querySelectorAll(".deck-card");
+      const safeIdx = ((snappedIndex % cards.length) + cards.length) % cards.length;
+      const chosenCard = cards[safeIdx];
+      if (chosenCard) chosenCard.classList.add("is-selected");
 
-  function updateEntryProgress() {
-    if (!entryCard || !entryProgressMark) return;
-    const maxScroll = entryCard.scrollHeight - entryCard.clientHeight;
-    const progress = maxScroll > 0 ? entryCard.scrollTop / maxScroll : 1;
-    const track = entryProgressMark.parentElement;
-    const maxTravel = Math.max(0, track.clientHeight - entryProgressMark.clientHeight);
-    entryProgressMark.style.transform = `translateY(${Math.round(progress * maxTravel)}px)`;
-  }
+      const colorIdx = ((snappedIndex % shuffledDeck.length) + shuffledDeck.length) % shuffledDeck.length;
+      selectedColor = shuffledDeck[colorIdx];
 
-  function openEntryOverlay(event) {
-    event.preventDefault();
-    pendingCollectionTarget = event.currentTarget.getAttribute('href') || '#collection';
-    entryOverlay.classList.add('is-open');
-    entryOverlay.setAttribute('aria-hidden','false');
-    document.body.classList.add('entry-overlay-open');
-    entryCard.scrollTop = 0;
-    requestAnimationFrame(() => { updateEntryProgress(); entryClose.focus(); });
-  }
+      setTimeout(() => {
+        ribbonTrack.style.transition = "none";
+        document.getElementById("revealed-swatch").style.backgroundColor = selectedColor.hex;
+        document.getElementById("input-association").value = "";
+        document.getElementById("btn-to-reframe").disabled = true;
+        showStage("reveal");
+      }, 420);
+    }
 
-  function closeEntryOverlayAndContinue() {
-    entryOverlay.classList.remove('is-open');
-    entryOverlay.setAttribute('aria-hidden','true');
-    document.body.classList.remove('entry-overlay-open');
-    const target=document.querySelector(pendingCollectionTarget);
-    if (target) setTimeout(() => target.scrollIntoView({behavior:'smooth',block:'start'}),120);
-  }
-
-  collectionEntryTriggers.forEach((trigger)=>trigger.addEventListener('click',openEntryOverlay));
-  entryClose.addEventListener('click',closeEntryOverlayAndContinue);
-  entryEnter.addEventListener('click',closeEntryOverlayAndContinue);
-  entryCard.addEventListener('scroll', updateEntryProgress, { passive: true });
-  window.addEventListener('resize', updateEntryProgress);
-
-
-  const chromaticTrigger = document.getElementById('chromatic-portal-trigger');
-  const chromaticOverlay = document.getElementById('chromatic-overlay');
-  const chromaticClose = document.getElementById('chromatic-close');
-
-  function openChromaticOverlay() {
-    if (!chromaticOverlay) return;
-    chromaticOverlay.classList.add('is-open');
-    chromaticOverlay.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('entry-overlay-open');
-    requestAnimationFrame(() => { if (chromaticClose) chromaticClose.focus(); });
-  }
-
-  function closeChromaticOverlay() {
-    if (!chromaticOverlay) return;
-    chromaticOverlay.classList.remove('is-open');
-    chromaticOverlay.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('entry-overlay-open');
-    if (chromaticTrigger) chromaticTrigger.focus();
-  }
-
-  if (chromaticTrigger) chromaticTrigger.addEventListener('click', openChromaticOverlay);
-  if (chromaticClose) chromaticClose.addEventListener('click', closeChromaticOverlay);
-  if (chromaticOverlay) {
-    chromaticOverlay.addEventListener('click', (event) => {
-      if (event.target === chromaticOverlay) closeChromaticOverlay();
+    document.getElementById("btn-begin").addEventListener("click", () => {
+      showStage("shuffle");
+      buildRibbon();
     });
-  }
 
-  const contactTrigger = document.getElementById('contact-trigger');
-  const contactModal = document.getElementById('contact-modal');
-  const contactClose = document.getElementById('contact-close');
-  const copyEmail = document.getElementById('copy-email');
-  const copyStatus = document.getElementById('copy-status');
+    document.getElementById("btn-stop").addEventListener("click", stopAndDraw);
+    ribbonViewport.addEventListener("click", stopAndDraw);
+    ribbonViewport.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        stopAndDraw();
+      }
+    });
 
-  function openContactModal(event) {
-    event.preventDefault();
-    contactModal.classList.add('is-open');
-    contactModal.setAttribute('aria-hidden', 'false');
-    contactClose.focus();
-  }
+    const inputAssociation = document.getElementById("input-association");
+    const btnToReframe = document.getElementById("btn-to-reframe");
 
-  function closeContactModal() {
-    contactModal.classList.remove('is-open');
-    contactModal.setAttribute('aria-hidden', 'true');
-    contactTrigger.focus();
-  }
+    inputAssociation.addEventListener("input", () => {
+      btnToReframe.disabled = inputAssociation.value.trim().length === 0;
+    });
 
-  contactTrigger.addEventListener('click', openContactModal);
-  contactClose.addEventListener('click', closeContactModal);
+    inputAssociation.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !btnToReframe.disabled) {
+        btnToReframe.click();
+      }
+    });
 
-  contactModal.addEventListener('click', (event) => {
-    if (event.target === contactModal) closeContactModal();
-  });
+    btnToReframe.addEventListener("click", () => {
+      userAssociation = inputAssociation.value.trim();
+      document.getElementById("mini-swatch").style.backgroundColor = selectedColor.hex;
+      document.getElementById("display-association").textContent = `“${userAssociation}”`;
+      document.getElementById("inline-association").textContent = userAssociation;
+      document.getElementById("input-insight").value = "";
+      showStage("reframe");
+    });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && chromaticOverlay && chromaticOverlay.classList.contains('is-open')) {
-      closeChromaticOverlay();
-      return;
+    document.getElementById("btn-to-notice").addEventListener("click", () => {
+      userInsight = document.getElementById("input-insight").value.trim();
+      document.getElementById("final-swatch").style.backgroundColor = selectedColor.hex;
+      const summaryEl = document.getElementById("final-summary-text");
+      if (userInsight) {
+        summaryEl.innerHTML = `Through the lens of <strong>“${escapeHtml(userAssociation)}”</strong>, you noticed:<br/>“${escapeHtml(userInsight)}”`;
+      } else {
+        summaryEl.innerHTML = `You met this unlabelled colour with <strong>“${escapeHtml(userAssociation)}”</strong>—and shifted how you saw what was on your mind.`;
+      }
+      document.getElementById("copy-feedback").textContent = "";
+      showStage("notice");
+    });
+
+    document.getElementById("btn-copy").addEventListener("click", async () => {
+      const text = userInsight
+        ? `ChromaticTarot · Insights for Your Consideration\nLens: "${userAssociation}"\nInsight: "${userInsight}"`
+        : `ChromaticTarot · Insights for Your Consideration\nLens: "${userAssociation}"`;
+      try {
+        await navigator.clipboard.writeText(text);
+        document.getElementById("copy-feedback").textContent = "Reflection copied.";
+      } catch {
+        document.getElementById("copy-feedback").textContent = "Unable to copy automatically.";
+      }
+    });
+
+    document.getElementById("btn-again").addEventListener("click", () => {
+      showStage("shuffle");
+      buildRibbon();
+    });
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
-    if (event.key === 'Escape' && entryOverlay.classList.contains('is-open')) {
-      closeEntryOverlayAndContinue();
-      return;
-    }
-    if (event.key === 'Escape' && contactModal.classList.contains('is-open')) {
-      closeContactModal();
-    }
-  });
-
-  copyEmail.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('flowsaxme@gmail.com');
-      copyStatus.textContent = 'Email address copied.';
-    } catch {
-      copyStatus.textContent = 'Copy this address: flowsaxme@gmail.com';
-    }
-  });
-</script>
+  </script>
 </body>
 </html>
