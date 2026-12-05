@@ -542,10 +542,10 @@
     .audio-control-icon { font-family:Georgia,serif; font-size:1rem; line-height:1; }
 
 
-    /* Quiet footliner after #complete */
+    /* Quiet afterthought tucked below the final page (#complete) */
     .quiet-footliner {
       width: 100%;
-      padding: 28px 24px 36px;
+      padding: 150px 24px 64px;
       text-align: center;
       background: var(--paper);
       color: var(--muted);
@@ -565,7 +565,7 @@
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      opacity: 0.65;
+      opacity: 0.62;
       transition: opacity 200ms ease, color 200ms ease;
     }
 
@@ -656,16 +656,6 @@
 <p class="creator"><span class="creator-label">Created and performed by</span><span class="creator-name">Daniele dell’Erba · FlowSax</span></p>
 </div>
 </section>
-<footer class="quiet-footliner" aria-label="Quiet footliner">
-  <button aria-label="Open ChromaticTarot experiment" class="quiet-footliner-btn" id="chromatic-portal-trigger" type="button">
-    <span aria-hidden="true" class="quiet-footliner-deck">
-      <span></span>
-      <span></span>
-      <span><img alt="" src="images/enso-reveal.png"/></span>
-    </span>
-    <span>ChromaticTarot</span>
-  </button>
-</footer>
 <section class="page manifesto" id="manifesto">
 <div class="content">
 <p class="eyebrow">Manifesto</p>
@@ -950,6 +940,16 @@
 <p class="creator"><span class="creator-label">Created and performed by</span><span class="creator-name">Daniele dell’Erba · FlowSax</span></p>
 </div>
 </section>
+<footer class="quiet-footliner" aria-label="Afterthought">
+  <button aria-label="Open ChromaticTarot experiment" class="quiet-footliner-btn" id="chromatic-portal-trigger" type="button">
+    <span aria-hidden="true" class="quiet-footliner-deck">
+      <span></span>
+      <span></span>
+      <span><img alt="" src="images/enso-reveal.png"/></span>
+    </span>
+    <span>ChromaticTarot</span>
+  </button>
+</footer>
 
 <div aria-hidden="true" aria-labelledby="entry-title" class="entry-overlay" id="entry-overlay" role="dialog">
   <div class="entry-card" id="entry-card">
